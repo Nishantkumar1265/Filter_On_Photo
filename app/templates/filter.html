@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Filter</title>
+    <style>
+        body {
+            background-image: url('https://wallpaperaccess.com/full/1526011.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* Prevents scrolling */
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease-in-out;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideIn 1s ease-in-out;
+            backdrop-filter: blur(10px);
+            width: 300px; /* Set a fixed width */
+        }
+
+        input[type="hidden"],
+        select,
+        input[type="number"] {
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            margin: 10px auto;
+            color: #ffffff; /* Text color */
+            background-color: #007bff; /* Background color */
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+            text-align: center; /* Center text */
+            appearance: none; /* Remove default arrow for custom styling */
+        }
+
+        select option[disabled] {
+            color: #b0c4de; /* Placeholder color */
+        }
+
+        input[type="submit"] {
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            margin: 10px auto;
+            color: #ffffff; /* Text color */
+            background-color: #28a745; /* Background color */
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+
+        select:hover,
+        input[type="number"]:hover,
+        input[type="submit"]:hover {
+            background-color: #0056b3; /* Darker background color on hover */
+            transform: scale(1.05);
+        }
+
+        input[type="submit"]:hover {
+            background-color: #218838; /* Darker background color on hover */
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(255, 255, 255, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(255, 255, 255, 0.2); }
+        }
+
+        form:hover {
+            animation: glow 2s infinite;
+        }
+
+        .container {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 140px;
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%; /* Position above the element */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Select Filter</h1>
+        <form action="/apply_filter" method="post">
+            <input type="hidden" name="filename" value="{{ filename }}">
+            <div class="tooltip">
+                <select name="filter">
+                    <option value="" disabled selected>Select a filter</option>
+                    <option value="grayscale">Grayscale</option>
+                    <option value="brightness">Brightness</option>
+                    <option value="contrast">Contrast</option>
+                    <option value="saturation">Saturation</option>
+                    <option value="gamma">Gamma</option>
+                    <option value="blur">Blur</option>
+                    <option value="sepia">Sepia</option>
+                    <option value="invert">Invert</option>
+                    <option value="emboss">Emboss</option>
+                    <option value="sharpen">Sharpen</option>
+                    <option value="edge_enhance">Edge Enhance</option>
+                    <option value="contour">Contour</option>
+                    <option value="detail">Detail</option>
+                    <option value="smooth">Smooth</option>
+                </select>
+                <span class="tooltiptext">Choose a filter to apply to your image</span>
+            </div>
+            <div class="tooltip">
+                <input type="number" name="value" step="0.1" min="0.1" max="5" value="1.0">
+                <span class="tooltiptext">Set enhance value (0.1 - 5)</span>
+            </div>
+            <input type="submit" value="Apply Filter">
+        </form>
+    </div>
+</body>
+</html>
